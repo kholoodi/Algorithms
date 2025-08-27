@@ -1,0 +1,27 @@
+Binary search
+// input --> a sorted array A , target value K
+// return "successful" if the target value is in the array
+	or "unsuccessful" if if the target value is not in the array
+
+
+The algorithm:
+Declaring and initializing the upper (right) and lower (left) bounds of the array
+ -set the upper = array.length - 1
+ -set the lower = 0
+if the lower is less or equal upper do the instructions else return "unsuccessful"
+while (lower <= upper)
+{
+  //Declaraiing an integer variable for the midpoint (it must be integer)
+  mid = (upper +lower) /2
+  //Check the target value if equal the value in the mid 
+  if (A[mid] == K)
+    return "successful"
+  else {
+  //Check if the target value is less than mid value. And base on the result, do the suitable changing for upper or lower
+     if ( K < A[mid])
+       upper  = mid -1
+     else 
+       lower  = mid +1
+     }
+}
+ return ""unsuccessful"
